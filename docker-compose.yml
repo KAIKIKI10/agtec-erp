@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16
+    container_name: agtec_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - agtec_pg:/var/lib/postgresql/data
+    networks:
+      - agtec_net
+    restart: unless-stopped
+
+  api:
+    container_name: agtec_api
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      API_PORT: ${API_PORT}
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      AUDIT_HMAC_SECRET: ${AUDIT_HMAC_SECRET}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    depends_on:
+      - db
+    networks:
+      - agtec_net
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  erp:
+    container_name: agtec_erp
+    build:
+      context: ./erp
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE}
+    depends_on:
+      - api
+    networks:
+      - agtec_net
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+
+networks:
+  agtec_net:
+
+volumes:
+  agtec_pg:
