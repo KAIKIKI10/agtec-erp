@@ -11,7 +11,7 @@ echo "IMPORTANTE:"
 echo "1) Suba este repositório no GitHub (agtec-erp)."
 echo "2) Edite este arquivo e troque SEUUSUARIO pelo seu usuário do GitHub."
 echo
-REPO_URL="https://github.com/SEUUSUARIO/agtec-erp.git"
+REPO_URL="https://github.com/KAIKIKI10/agtec-erp.git"
 echo
 
 read -rp "Email (Let's Encrypt): " EMAIL
